@@ -1,0 +1,229 @@
+.checkout-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 24px;
+  min-height: calc(100vh - 200px);
+}
+
+.checkout-container h1 {
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 2rem;
+}
+
+.auth-required,
+.cart-empty {
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.auth-required p,
+.cart-empty p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+
+@media (max-width: 968px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shipping-form-section {
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  padding: 2rem;
+}
+
+.shipping-form-section h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.shipping-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-place-order {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-place-order:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+}
+
+.btn-place-order:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.order-summary-section {
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.order-summary-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+
+.order-summary-card h2 {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-primary);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1rem;
+}
+
+.order-items {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.order-items h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.item-qty {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.item-price {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.order-totals {
+  margin-bottom: 1.5rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.total-row.final {
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem 0;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.payment-note {
+  margin: 1.5rem 0 0 0;
+  padding: 1rem;
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.btn-back-to-cart {
+  width: 100%;
+  padding: 0.875rem;
+  border: 1px solid var(--border-light);
+  background-color: transparent;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn-back-to-cart:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .checkout-container {
+    padding: 1.5rem 16px;
+  }
+
+  .shipping-form-section,
+  .order-summary-card {
+    padding: 1.5rem;
+  }
+
+  .order-summary-section {
+    position: static;
+  }
+}
