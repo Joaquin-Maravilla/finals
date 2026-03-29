@@ -62,7 +62,7 @@ const ProductCard = ({ product }) => {
     let likedProducts = savedLikes ? JSON.parse(savedLikes) : [];
 
     if (isLiked) {
-      likedProducts = likedProducts.filter((id) => id !== product._id);
+      likedProducts = likedProducts.filter((id) => String(id) !== String(product._id));
     } else {
       likedProducts.push(product._id);
     }
