@@ -36,14 +36,12 @@ const Watchlist = () => {
   const handleRemoveFromWatchlist = (productId) => {
     const savedWatchlist = localStorage.getItem("likedProducts");
     if (savedWatchlist) {
-      const watchlistProducts = JSON.parse(savedWatchlist);
-      const updatedWatchlist = watchlistProducts.filter(
-        (id) => id !== productId,
-      );
-      localStorage.setItem("likedProducts", JSON.stringify(updatedWatchlist));
-      setWatchlistProducts(
-        watchlistProducts.filter((p) => p._id !== productId),
-      );
+      // savedWatchlist is an array of product IDs (strings)
+      const savedIds = JSON.parse(savedWatchlist);
+      const updatedIds = savedIds.filter((id) => id !== productId);
+      localStorage.setItem("likedProducts", JSON.stringify(updatedIds));
+      // remove the product from the currently displayed products
+  setWatchlistProducts((prev) => prev.filter((p) => String(p._id) !== String(productId)));
     }
   };
 
